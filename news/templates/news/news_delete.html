@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Удалить публикацию{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h1>Удалить публикацию</h1>
+        
+        <div class="alert alert-warning">
+            <h4>Вы уверены, что хотите удалить эту публикацию?</h4>
+            <p><strong>{{ object.title }}</strong></p>
+            <p>{{ object.preview }}</p>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Да, удалить</button>
+            <a href="{% url 'post_detail' object.pk %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

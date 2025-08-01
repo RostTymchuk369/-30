@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Профиль пользователя{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h1>Мой профиль</h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            <h3>Личная информация</h3>
+            <div class="mb-3">
+                {{ user_form.first_name.label_tag }}
+                {{ user_form.first_name }}
+            </div>
+            <div class="mb-3">
+                {{ user_form.last_name.label_tag }}
+                {{ user_form.last_name }}
+            </div>
+            <div class="mb-3">
+                {{ user_form.email.label_tag }}
+                {{ user_form.email }}
+            </div>
+            
+            <h3>Настройки</h3>
+            <div class="mb-3">
+                {{ profile_form.timezone.label_tag }}
+                {{ profile_form.timezone }}
+            </div>
+            <div class="mb-3">
+                {{ profile_form.theme_preference.label_tag }}
+                {{ profile_form.theme_preference }}
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="{% url 'post_list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

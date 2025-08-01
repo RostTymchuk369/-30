@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load news_extras %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <article>
+            <h1>{{ post.title|censor }}</h1>
+            <div class="mb-3">
+                <span class="badge bg-{% if post.categoryType == 'NW' %}warning{% else %}info{% endif %}">
+                    {{ post.get_categoryType_display }}
+                </span>
+                {% for cat in post.postCategory.all %}
+                    <span class="badge bg-secondary">{{ cat.name }}</span>
+                {% endfor %}
+            </div>
+            
+            <div class="text-muted mb-3">
+                <small>
+                    Автор: {{ post.author.user.username }} | 
+                    Дата: {{ post.dateCreation|date:"d.m.Y" }} | 
+                    Рейтинг: {{ post.rating }}
+                </small>
+            </div>
+
+            <div class="post-content">
+                {{ post.text|censor|linebreaks }}
+            </div>
+
+            {% if user == post.author.user %}
+                <div class="mt-4">
+                    <a href="{% url 'post_edit' post.pk %}" class="btn btn-warning">Редактировать</a>
+                    <a href="{% url 'post_delete' post.pk %}" class="btn btn-danger">Удалить</a>
+                </div>
+            {% endif %}
+        </article>
+
+        <!-- Комментарии -->
+        <div class="mt-5">
+            <h3>Комментарии</h3>
+            {% for comment in comments %}
+                <div class="card mb-2">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="card-subtitle text-muted">{{ comment.commentUser.username }}</h6>
+                            <small class="text-muted">{{ comment.dateCreation|date:"d.m.Y H:i" }}</small>
+                        </div>
+                        <p class="card-text mt-2">{{ comment.text|censor }}</p>
+                        <small class="text-muted">Рейтинг: {{ comment.rating }}</small>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Пока нет комментариев.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

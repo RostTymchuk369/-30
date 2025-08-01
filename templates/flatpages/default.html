@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load news_extras %}
+
+{% block title %}{{ flatpage.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1>{{ flatpage.title }}</h1>
+        <div class="flatpage-content">
+            {{ flatpage.content|safe }}
+        </div>
+        
+        {% if flatpage.url == '/private/' %}
+            <div class="mt-4">
+                <h3>Дублированный контент:</h3>
+                {{ flatpage.content|safe }}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

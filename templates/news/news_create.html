@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Создать новость{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h1>Создать новость</h1>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                {{ form.title.label_tag }}
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="text-danger">{{ form.title.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.text.label_tag }}
+                {{ form.text }}
+                {% if form.text.errors %}
+                    <div class="text-danger">{{ form.text.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <div class="mb-3">
+                {{ form.postCategory.label_tag }}
+                {{ form.postCategory }}
+                {% if form.postCategory.errors %}
+                    <div class="text-danger">{{ form.postCategory.errors }}</div>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn btn-success">Создать</button>
+            <a href="{% url 'post_list' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

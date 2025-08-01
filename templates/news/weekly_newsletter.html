@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Еженедельная подборка</title>
+</head>
+<body>
+    <h1>Еженедельная подборка: {{ category.name }}</h1>
+    <p>Привет, {{ user.username }}!</p>
+    <p>За эту неделю в категории "{{ category.name }}" появились следующие статьи:</p>
+    
+    {% for post in posts %}
+    <div style="margin-bottom: 20px; border-bottom: 1px solid #ccc; padding-bottom: 10px;">
+        <h3><a href="http://127.0.0.1:8000/news/{{ post.id }}/">{{ post.title }}</a></h3>
+        <p>{{ post.preview }}</p>
+        <small>Автор: {{ post.author.user.username }} | Дата: {{ post.dateCreation|date:"d.m.Y" }}</small>
+    </div>
+    {% endfor %}
+    
+    <p>Хорошего чтения!</p>
+</body>
+</html>

@@ -1,0 +1,125 @@
+# Список команд для выполнения в Django shell
+
+# 1. Создание пользователей
+from django.contrib.auth.models import User
+user1 = User.objects.create_user('author1', 'author1@example.com', 'password123')
+user2 = User.objects.create_user('author2', 'author2@example.com', 'password123')
+
+# 2. Создание авторов
+from news.models import Author
+author1 = Author.objects.create(user=user1)
+author2 = Author.objects.create(user=user2)
+
+# 3. Создание категорий
+from news.models import Category
+cat1 = Category.objects.create(name='Политика')
+cat2 = Category.objects.create(name='Спорт')
+cat3 = Category.objects.create(name='Технологии')
+cat4 = Category.objects.create(name='Наука')
+
+# 4. Создание постов
+from news.models import Post
+post1 = Post.objects.create(
+    author=author1,
+    categoryType='AR',
+    title='Революция в сфере искусственного интеллекта',
+    text='Искусственный интеллект продолжает развиваться невероятными темпами. Новые достижения в области машинного обучения открывают безграничные возможности для человечества. Современные нейронные сети способны выполнять задачи, которые еще недавно казались недостижимыми.' * 5
+)
+
+post2 = Post.objects.create(
+    author=author2,
+    categoryType='NW',
+    title='Спортивные достижения российских атлетов',
+    text='Российские спортсмены продолжают показывать выдающиеся результаты на международных соревнованиях. Последние победы наших атлетов демонстрируют высокий уровень подготовки и профессионализма.' * 4
+)
+
+post3 = Post.objects.create(
+    author=author1,
+    categoryType='AR',
+    title='Влияние новых технологий на политические процессы',
+    text='Цифровые технологии кардинально меняют политический ландшафт. Социальные сети, большие данные и искусственный интеллект становятся важными инструментами в политической деятельности и избирательных кампаниях.' * 6
+)
+
+# 5. Присвоение категорий постам
+post1.postCategory.add(cat3)
+post2.postCategory.add(cat2)
+post3.postCategory.add(cat1, cat3)
+
+# 6. Создание комментариев
+from news.models import Comment
+comment1 = Comment.objects.create(
+    commentPost=post1,
+    commentUser=user2,
+    text='Отличная статья! Очень актуальная тема в наше время.'
+)
+
+comment2 = Comment.objects.create(
+    commentPost=post1,
+    commentUser=user1,
+    text='Согласен с автором. ИИ действительно меняет наш мир.'
+)
+
+comment3 = Comment.objects.create(
+    commentPost=post2,
+    commentUser=user1,
+    text='Поздравляем наших спортсменов с великолепными результатами!'
+)
+
+comment4 = Comment.objects.create(
+    commentPost=post3,
+    commentUser=user2,
+    text='Интересный взгляд на взаимодействие технологий и политики.'
+)
+
+comment5 = Comment.objects.create(
+    commentPost=post3,
+    commentUser=user1,
+    text='Тема требует дальнейшего изучения и обсуждения.'
+)
+
+# 7. Корректировка рейтингов
+post1.like()
+post1.like()
+post1.like()
+
+post2.like()
+post2.dislike()
+
+post3.like()
+post3.like()
+
+comment1.like()
+comment2.dislike()
+comment3.like()
+comment4.like()
+comment5.dislike()
+
+# 8. Обновление рейтингов авторов
+author1.update_rating()
+author2.update_rating()
+
+# 9. Вывод лучшего пользователя
+best_author = Author.objects.order_by('-rating').first()
+print(f"Лучший пользователь: {best_author.user.username}, рейтинг: {best_author.rating}")
+
+# 10. Вывод лучшей статьи
+best_post = Post.objects.order_by('-rating').first()
+print(f"""
+Лучшая статья:
+Дата: {best_post.dateCreation.strftime('%d.%m.%Y')}
+Автор: {best_post.author.user.username}
+Рейтинг: {best_post.rating}
+Заголовок: {best_post.title}
+Превью: {best_post.preview()}
+""")
+
+# 11. Вывод всех комментариев к лучшей статье
+comments = Comment.objects.filter(commentPost=best_post)
+print("Комментарии к лучшей статье:")
+for comment in comments:
+    print(f"""
+Дата: {comment.dateCreation.strftime('%d.%m.%Y %H:%M')}
+Пользователь: {comment.commentUser.username}
+Рейтинг: {comment.rating}
+Текст: {comment.text}
+""")
